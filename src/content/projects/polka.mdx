@@ -3,9 +3,9 @@ order: 3
 published: true
 
 title: "Polka"
-subtitle: "A macOS app that turns the MacBook notch into a little shelf for files, links, pictures and text"
-status: "v2.0 released"
-description: "Polka: a macOS app that turns the MacBook notch into a little shelf for files, links, pictures and text."
+subtitle: "A macOS app that turns the MacBook notch into a little shelf for files, links, pictures and text, with tools to keep your Mac tidy"
+status: "v2.6 released"
+description: "Polka: a macOS app that turns the MacBook notch into a little shelf for files, links, pictures and text, with picture tools, sending to Macs nearby and a disk cleaner."
 
 # On the home page: the demo (see "See demo" below), playing in a loop, as tall as the other logos'
 # marks and as wide as it is. The hit area is the clip, its corners rounded like it.
@@ -33,32 +33,59 @@ facts:
   - label: "My role"
     value: "Product Designer and Developer"
   - label: "Timeline"
-    value: "November 2026"
+    value: "November–December 2026"
   - label: "Skills"
-    value: "Product design, Prototyping, Swift, SwiftUI, AppKit, AI-assisted engineering"
+    value: "Product design, Prototyping, Swift, SwiftUI, AppKit, Core ML, Vision, AI-assisted engineering"
   - label: "Team"
     value: "Just me, with Claude Code as my engineering partner"
     wide: true
 ---
 
-{/* ===== Case study: Polka =====
-   To do: two images from the draft aren't here yet. Each has a note below where it goes, with
-   its block ready: put the file in src/assets/images/, fill in the alt text and take the block
-   out of its note. (The draft's third, the shelf opening from the notch, is the demo.)
-   - The Figma mock-up of the shelf's three states (Designing it in Figma first)
-   - The shelf in a few custom colors (Color, transparency and glass; the black shelf and the
-     settings window are already there)
-   Added with v2.0, each with its block in a note where it goes:
-   - The Send To box beside the shelf while an item is dragged (Nearby Sharing: designing it)
-   - An incoming item on the receiving Mac, with Accept and Decline (same section)
-   - Two Macs showing the same 6-digit code while being remembered (same section)
-   - A short clip of an item sent from one Mac and arriving on the other (same section)
-   - The shelf with a few folders on it (Folders; the opened folder is already there)
-   - Folders under the drop area while something is dragged to the notch (Folders)
-   Already in from v2.0: the Settings window's General and Nearby Sharing tabs, an opened
-   folder, and the right-click menu.
+{/* ===== Case study: Polka, as of v2.6 =====
+   The page describes Polka 2.6. Every picture and clip still to come has its block ready in a
+   note where it goes: put the file in src/assets/images/ (clips in public/videos/, their 2x
+   poster stills in src/assets/images/), fill in the alt text or label, and take the block out
+   of its note.
 
-   The clips are cut from two screen recordings of the selected area round the notch, at 2x, as
+   NEW, not on the page yet (in page order):
+   - polka-figma.png: the Figma mock-up of the shelf's three states (Designing it in Figma first)
+   - polka-menu.png: the right-click menu of a document in 2.6 (A shelf that works like Finder).
+     Replaces polka-menu-v2.png, whose menu still has Keep a Copy; delete that file once it's in
+   - polka-get-info.png: Polka's own Info window over a full-screen app (same section)
+   - polka-folders.png: the shelf with a few folders on it (Folders)
+   - polka-finder-folder.png: a folder from Finder opened on the shelf, "…" at the top (Folders)
+   - polka-folder-drop.mp4: dragging a file to the notch and dropping it into a folder (Folders)
+   - polka-colors.png: the shelf in a few custom colors (Color, transparency and glass)
+   - polka-send-box.png, polka-offer.png, polka-pairing.png, polka-nearby.mp4 (Nearby Sharing)
+   - polka-image-menu.png: a picture's right-click menu with its five picture tools
+   - polka-remove-bg.png and polka-remove-bg-before.png: a photo before and after
+   - polka-copy-text.mp4: Copy Text from Image on a screenshot, then pasted into Notes
+   - polka-enhance.png and polka-enhance-before.png: a small photo before and after 4x
+   - polka-reduced.png: the shelf telling you how much space Reduce File Size saved
+   - polka-broom.mp4: the broom sweeps and the shelf turns into Clean (Clean: designing it)
+   - polka-tidy-up.png, polka-explorer.png (with search open), polka-uninstaller.png (an app
+     with its leftovers): one of each Clean tab (same section)
+   - polka-protected.png: Explorer's right-click on a protected folder, saying why it's kept
+   - polka-coffee.mp4: the coffee cup turning brown with a puff of steam (The small things)
+   - polka-update-notice.png: "New update available" under the closed notch, and
+     polka-update-button.png: the blue Update button on the open shelf (The small things)
+   - polka-help.png: the Polka Help window (same section)
+
+   RE-TAKE, on the page now but shot before 2.2, so the shelf's header has no broom or coffee
+   cup. Save the new one over the same file name and it swaps in by itself; check the alt
+   text or label still matches:
+   - polka-demo.mp4 and polka-demo-poster.png (the intro's demo), and polka-card.mp4 (the home
+     page card, which uses the same poster)
+   - polka-app.png (also the home page card's still, cut out the same way), polka-sorted.png,
+     polka-black.png, polka-folder-open.png, polka-drop.png
+   - polka-add-link.mp4: the + menu is now Link, File, Folder and Paste
+   - polka-dust.mp4: its menu still has Temporary (gone since 2.0); record Remove turning an
+     item to dust and the Undo message at the bottom of the shelf
+   - polka-settings-v2.png: the General tab now also has Save new files to and Save
+     Screenshots to Polka
+   - polka-nearby-settings.png: only the header has changed
+
+   The clips are cut from screen recordings of the selected area round the notch, at 2x, as
    H.264 MP4s in public/videos/, each ending with its last half second fading into its first so it
    loops. The stills shown before they play are frames from the same recordings. */}
 
@@ -66,7 +93,9 @@ facts:
 
 <CaseIntro>
 
-Polka is a personal project I designed and built from scratch: a native macOS app that lives in the MacBook notch. Move your pointer to the notch and a shelf opens, where you can keep files, folders, links, pictures and text, then drag them back out into any app. It was also my first time building a macOS app, and my first real project engineered with Claude Code. Polka went from an empty Xcode project to v1.0 in about a week. One week later, v2.0 added sending items to Macs nearby and folders on the shelf. It’s free and open source on GitHub, and more than 20 people use it now.
+Polka is a personal project I designed and built from scratch: a native macOS app that lives in the MacBook notch. Move your pointer to the notch and a shelf opens, where you can keep files, folders, links, pictures and text, then drag them back out into any app. As I kept using it, the shelf picked up more to do from the same spot: sending items to a Mac nearby, editing pictures, shrinking files and clearing out what’s filling up your Mac.
+
+It was also my first time building a macOS app, and my first real project engineered with Claude Code. Polka went from an empty Xcode project to v1.0 in about a week, and from there to v2.6 in three weeks, over ten more releases. It’s free and open source on GitHub, and more than 20 people use it now.
 
 <ArrowLink href="https://github.com/maksimds/Polka">Polka on GitHub</ArrowLink>
 
@@ -94,12 +123,13 @@ I’d end up searching Finder, scrolling through my browser history, or just dow
 
 <CaseSection title="Research">
 
-Before designing anything, I checked whether the idea was even possible on macOS, and what already existed in the notch.
+Before designing anything, I checked whether the idea was even possible on macOS, and what already existed in the notch. Later, before each bigger addition, I looked at what the best Mac apps already did.
 
 <CaseFindings items={[
   { title: "Notch apps exist, but the shelf is a side feature", text: "Open-source apps like NotchDrop and Boring Notch already prove that the notch can hold files. But in most of them the shelf is temporary storage or one feature among music controls and calendar widgets. Nothing was built around the shelf itself, with links and permanent items." },
   { title: "The hard part is the drag, not the shelf", text: "Showing a panel on hover is easy. Catching a drag the moment it starts anywhere on the screen, and opening the shelf before the pointer even reaches the notch, is where most of the risk was." },
   { title: "It has to stay out of the way", text: "A shelf that steals focus, covers the menu bar or opens by accident would be more annoying than the Desktop mess it replaces." },
+  { title: "Cleaning only helps if it’s safe", text: "Disk cleaners like CleanMyMac keep a list of places they never touch, such as passwords, mail and photo libraries. When I added Clean to Polka, I built the same kind of list first, before anything could be removed." },
 ]} />
 
 </CaseSection>
@@ -110,7 +140,7 @@ Before designing anything, I checked whether the idea was even possible on macOS
 
 <CaseSection title="Solution: A shelf in the notch, designed in Figma first and engineered with Claude Code">
 
-Polka turns the notch into a little shelf. Move your pointer to the notch and the shelf opens. Drag in anything you want to keep handy, and drag it back out into any app whenever you need it. The goals for v1 were simple:
+Polka turns the notch into a little shelf. Move your pointer to the notch and the shelf opens. Drag in anything you want to keep handy, and drag it back out into any app whenever you need it. The goals for v1 were simple, and every release since has kept to them:
 
 </CaseSection>
 
@@ -139,12 +169,16 @@ Then I turned it into a prototype to see how opening, dropping and dragging woul
 
 <CaseDetail title="Hover to open, drag to catch">
 
-The shelf opens after a short pause on the notch, so passing the pointer by on the way to the menu bar doesn’t trigger it. When you start dragging a file or link anywhere on the screen, the shelf opens on its own as a drop zone, and a pair of eyes watches your pointer and blinks until you let go.
+The shelf opens after a short pause on the notch, so passing the pointer by on the way to the menu bar doesn’t trigger it, and in Settings you can choose how quickly it opens and how close to the notch your pointer needs to be. When you start dragging a file, link, picture or text anywhere on the screen, the shelf opens on its own as a drop zone, and a pair of eyes watches your pointer and blinks until you let go. If you have folders, they show up under the drop area, so you can drop straight into one.
 
+{/* Re-take for 2.6 (see the list at the top) */}
 <CaseMedia variant="card" caption="Start dragging anything and the shelf opens as a drop zone" images={[
   { src: "polka-drop.png", alt: "The shelf open as a drop zone: a pair of eyes at the top, and a dashed outline around a tray icon and “Drop here”", retina: true },
 ]} />
 
+No file to drag? The **+** at the top of the shelf adds a link, a file, a new folder or whatever you last copied, and **⌘V** pastes straight onto the shelf. If something is already there, Polka tells you instead of adding it twice. The shelf follows your pointer to whichever screen you’re using, and on a Mac without a notch, Polka shows a small dark bar at the top of the screen instead.
+
+{/* Re-take for 2.6: the + menu is now Link, File, Folder and Paste. Update the label to match */}
 <CaseVideo src="polka-add-link.mp4" poster="polka-add-link-poster.png" radius="0 0 20px 20px"
   caption="No file to drag? Press +, choose Link and type or paste it"
   label="Adding a link: + at the top of the shelf opens a menu with Link, File and Paste Link. Choosing Link turns the shelf into an Add Link field, google.com is typed in and added, and Google joins the items on the shelf." />
@@ -153,28 +187,86 @@ The shelf opens after a short pause on the notch, so passing the pointer by on t
 
 <CaseDetail title="A shelf that works like Finder">
 
-{/* At the size it is on the Mac, like the screenshots and clips below */}
+{/* At the size it is on the Mac, like the screenshots and clips below. Re-take for 2.6 */}
 <CaseMedia variant="card" caption="Files, links, pictures and text on one shelf" images={[
   { src: "polka-app.png", alt: "The open Polka shelf, a dark panel under the notch: Resume.pdf, LinkedIn and Portfolio pinned in the top row, and Supabase, GitHub, a cover letter, a job search page in Notion and Transcript.pdf below them", retina: true },
 ]} />
 
-Items sit in a grid that feels familiar: move them around like apps on an iPhone, sort them by name, kind or date like a Finder window, or pin up to five to the top row. Right-click any item to copy it, rename it, preview it with Quick Look, see its info, share it with AirDrop, or convert a document to PDF. Removing an item turns it to dust, an animation inspired by Telegram.
+Items sit in a grid that feels familiar: move them around like apps on an iPhone, sort them by name, kind, file type or date added like a Finder window, or pin up to five to the top row with a small red pin. Select several the way you would in Finder, with ⌘-click, Shift-click or a box dragged around them, then drag, copy, share, send or remove them all at once. **⌘C** and **⌘V** work right on the shelf, too.
 
+{/* Re-take for 2.6 */}
 <CaseMedia variant="card" caption="Sorted by kind, with a heading for each kind" images={[
   { src: "polka-sorted.png", alt: "The shelf sorted by kind and scrolled down a little: the three pinned items at the top, then a PDF heading over Cover Letter and Transcript.pdf, and a Links heading below them", retina: true },
 ]} />
 
+Right-click any item for the things you’d do in Finder: Quick Look, Get Info, Copy, Rename, Share with AirDrop, Mail or Messages, Move To a folder, Pin, Convert to PDF or Reduce File Size. Rename lets you choose between the name on the shelf and the real file’s name, and a link’s address can be edited too.
+
+{/* Image to add: the right-click menu of a document in 2.6. When it's in, delete polka-menu-v2.png
+<CaseMedia variant="card" caption="The right-click menu of a document" images={[
+  { src: "polka-menu.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+Get Info used to open Finder’s own window, which always took you to another desktop. So I designed Polka’s own Info window: the file’s icon, kind, size, location, dates, tags and a preview, opening right over the app you’re in, even a full-screen one.
+
+{/* Image to add: Polka's Info window over a full-screen app
+<CaseMedia variant="card" caption="Get Info opens over the app you’re in, even in full screen" images={[
+  { src: "polka-get-info.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+Removing an item turns it to dust, an animation inspired by Telegram. Removed something by mistake? A message at the bottom of the shelf counts down five seconds with an **Undo** button, and Undo puts everything back exactly where it was. The shelf doesn’t wait for the dust to settle, either: move away and it closes, and if there’s time left, the message is still there when you come back.
+
+{/* Re-take for 2.6: Remove, the dust, then the Undo message. New caption and label:
+   caption "Remove an item and it turns to dust, with five seconds to undo" */}
 <CaseVideo src="polka-dust.mp4" poster="polka-dust-poster.png" radius="0 0 20px 20px"
   caption="Remove an item and it turns to dust"
   label="Removing an item: right-clicking Google on the shelf opens a menu with Rename, Share, Pin, Temporary and Remove. Choosing Remove turns Google into a cloud of dust, and the other items slide over to fill its place." />
 
 </CaseDetail>
 
+<CaseDetail title="Folders, on the shelf and from your Mac">
+
+My shelf quickly filled up with job search links, my resume, portfolio and project files, and it started to look a lot like the cluttered Desktop I was trying to escape. So you can create folders right on the shelf and sort items into them.
+
+{/* Image to add: the shelf with a few folders on it. When it's here, put both in one block:
+   variant="stack", caption "Folders on the shelf, and one opened, with the path at the top",
+   polka-folders.png first.
+<CaseMedia variant="card" caption="Folders on the shelf" images={[
+  { src: "polka-folders.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+{/* Re-take for 2.6 */}
+<CaseMedia variant="card" caption="Inside a folder, the path at the top shows where you are" images={[
+  { src: "polka-folder-open.png", alt: "The shelf inside a folder called Work, with “Polka / Work” at the top and a Portfolio link inside it", retina: true },
+]} />
+
+I designed them to feel familiar: double-click a folder to open it, and the path at the top shows where you are and takes you back. Each folder keeps its own order and its own five pinned items. These folders only live inside Polka, so nothing gets created or moved in Finder.
+
+{/* Clip to add: a file dragged to the notch and dropped straight into a folder under the drop area
+<CaseVideo src="polka-folder-drop.mp4" poster="polka-folder-drop-poster.png" radius="0 0 20px 20px"
+  caption="Drag something to the notch and drop it straight into a folder"
+  label="[YOUR DESCRIPTION OF THE CLIP]" />
+*/}
+
+Folders you add from Finder work like this too. Double-click one and you can look inside it right on the shelf, go deeper, and drop files into it. This time they’re copied into the real folder on your Mac, but Polka never deletes anything there. Any folder, from Polka or from Finder, can be compressed into a single .zip file.
+
+{/* Image to add: a folder from Finder opened on the shelf, with "…" at the top to go up a level
+<CaseMedia variant="card" caption="A folder from your Mac, opened right on the shelf" images={[
+  { src: "polka-finder-folder.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+</CaseDetail>
+
 <CaseDetail title="Your files never move">
 
-Polka remembers where your files are instead of copying them, so your originals stay where they are and Polka even follows them if you rename or move them later. If a file gets deleted, its item shows as unavailable instead of quietly disappearing. For things you want to keep safe, **Keep a Copy** saves Polka’s own copy. New screenshots can go straight to the shelf, too.
+Polka remembers where your files are instead of copying them, so your originals stay where they are and Polka follows them if you rename or move them later. If a file gets deleted, its item shows as unavailable instead of quietly disappearing.
 
-Version 1.0 also had **Temporary** items that removed themselves after 24 hours. I took them out in 2.0: now everything simply stays on the shelf until you remove it.
+Files Polka makes or receives, like pasted pictures, zips, screenshots and files from other Macs, go to your Documents folder, or a folder you pick in Settings. Turn on **Save Screenshots to Polka**, and new screenshots and screen recordings land on the shelf a few seconds after you take them.
+
+Two things from 1.0 are gone. **Temporary** items, which removed themselves after 24 hours, went in 2.0: now everything simply stays on the shelf until you remove it. **Keep a Copy** went in 2.1. Polka already follows files that move, and the files it makes now go to one folder you choose, so a second copy hidden in Polka’s own folder no longer earned its place in the menu.
 
 </CaseDetail>
 
@@ -186,14 +278,16 @@ Version 1.0 also had **Temporary** items that removed themselves after 24 hours.
 ]} />
 */}
 
-{/* The glass version is the screenshot in "A shelf that works like Finder" */}
+{/* The glass version is the screenshot in "A shelf that works like Finder". Re-take for 2.6 */}
 <CaseMedia variant="card" caption="The same shelf in solid black" images={[
   { src: "polka-black.png", alt: "The open Polka shelf in solid black, with the same items: Resume.pdf, LinkedIn and Portfolio pinned in the top row, and Supabase, GitHub, a cover letter, a job search page in Notion and Transcript.pdf below them", retina: true },
 ]} />
 
-The open shelf can be solid black or see-through glass that softly blurs your desktop, like the Finder sidebar. You can tint it any color from a color picker or a hex code, and Polka turns it into a deep, glassy gradient so the names on the shelf always stay easy to read. On a Mac without a notch, Polka shows a small dark bar at the top of the screen instead.
+The open shelf can be solid black or see-through glass that softly blurs your desktop, like the Finder sidebar. You can tint it any color from a color picker or a hex code, and Polka turns it into a deep, glassy gradient so the names on the shelf always stay easy to read. If **Reduce transparency** is on in your Mac’s Accessibility settings, the shelf stays solid.
 
-<CaseMedia variant="card" caption="Settings in 2.0: General and Nearby Sharing tabs, like System Settings" images={[
+{/* Re-take for 2.6: the General tab now also has Save new files to and Save Screenshots to
+   Polka. Update the alt text to match */}
+<CaseMedia variant="card" caption="Settings: General and Nearby Sharing tabs, like System Settings" images={[
   { src: "polka-settings-v2.png", alt: "The open shelf above the Polka Settings window on its General tab, with a Nearby Sharing tab beside it: Open at Login switched on, a Transparency slider at 40%, a color picker and the hex field at #5F5F5F", retina: true },
 ]} />
 
@@ -205,25 +299,28 @@ For the engineering side, I decided to dabble with Claude Code and build a nativ
 
 The trickiest part was making the notch catch a drag the moment it starts anywhere on the screen, without ever stealing focus from the app you’re working in. My first version of the drop zone didn’t accept drops at all, because the system tried to give the shelf focus and the shelf refused. Switching to a lower-level way of receiving drops fixed it, and kept the shelf from ever taking focus.
 
-</CaseDetail>
-
-<CaseDetail title="Private by design">
-
-Everything stays on your Mac, with no accounts and no cloud. Link previews never reach into your local network, and nothing you put on the shelf ends up in the app’s logs.
+The same rule shaped Polka’s windows later on. Settings, Quick Look, Get Info and the Add File dialog used to make macOS jump to another desktop to show them. Now they open over whatever you’re doing, full-screen apps included, and when they close, you’re right back in the app you were using.
 
 </CaseDetail>
 
-{/* Version 2.0 */}
+{/* Versions 2.0 to 2.6 */}
 
-<CaseSection title="Version 2.0: Sending to Macs nearby, and folders to keep the shelf tidy">
+<CaseSection title="Versions 2.0 to 2.6: Ten more releases in three weeks, each one from using Polka every day">
 
-After v1.0, I used Polka every single day, and the more I used it, the more I noticed what was still missing. So I went back to the same process: design it first, then engineer it. One week later, Polka 2.0 was out. The biggest change is Nearby Sharing, then folders, plus a handful of smaller things that make the shelf feel even more like Finder.
+After v1.0, I used Polka every single day, and the more I used it, the more I noticed what was still missing. So I kept going with the same process: design it first, then engineer it, then ship it. Bigger features, like Nearby Sharing and Clean, each got their own PRD before any code.
 
 </CaseSection>
 
+<CaseFeatures items={[
+  "2.0: Nearby Sharing and folders",
+  "2.1–2.2: Polka Help, folders from your Mac, and a coffee cup that keeps the display awake",
+  "2.3–2.4.1: Clean, update notices, and windows that open where you are",
+  "2.5–2.6: Picture tools, Reduce File Size, Undo, and search in Clean",
+]} />
+
 <CaseDetail title="Nearby Sharing: designing it">
 
-You can now send files, links and text from your shelf straight to another Mac’s shelf, without AirDrop, and the two Macs don’t even need to be on the same network.
+You can send files, links and text from your shelf straight to another Mac’s shelf, without AirDrop, and the two Macs don’t even need to be on the same network.
 
 {/* Image to add: the Send To box beside the shelf while an item is dragged
 <CaseMedia variant="card" caption="Start dragging and the Macs nearby appear beside the shelf" images={[
@@ -231,7 +328,7 @@ You can now send files, links and text from your shelf straight to another Mac�
 ]} />
 */}
 
-As a designer, I wanted sending something to feel as natural as dropping it on the shelf. So when you start dragging an item, a small box with the Macs nearby appears right beside the shelf, and you just drop it on the one you want. You can also right-click any item and choose **Send To**.
+As a designer, I wanted sending something to feel as natural as dropping it on the shelf. So when you start dragging an item, from the shelf or from another app, a small box with the Macs nearby appears right beside the shelf, and you just drop it on the one you want. You can also right-click any item and choose **Send To**.
 
 {/* Image to add: an incoming item on the receiving Mac's shelf, with Accept and Decline
 <CaseMedia variant="card" caption="On the other Mac, the shelf opens and asks before anything arrives" images={[
@@ -239,7 +336,7 @@ As a designer, I wanted sending something to feel as natural as dropping it on t
 ]} />
 */}
 
-On the other side, the shelf opens on its own and shows what’s arriving, with clear **Accept** and **Decline** buttons. **Decline and Block** turns a Mac away when someone you don’t know keeps sending things.
+On the other side, the shelf opens on its own and shows what’s arriving, with clear **Accept** and **Decline** buttons. **Decline and Block** turns that Mac away, and for the next ten minutes stops offers from any Mac you haven’t remembered, in case someone you don’t know keeps sending things.
 
 {/* Image to add: two Macs showing the same 6-digit code while being remembered
 <CaseMedia caption="Remembering a Mac you trust: if the codes match, you’re done" images={[
@@ -259,58 +356,148 @@ For Macs you trust, I designed a simple pairing flow: both screens show a 6-digi
 
 <CaseDetail title="Nearby Sharing: engineering it">
 
-Engineering it with Claude Code was the most challenging part of the project so far. Since this feature lets another device send things to your Mac, it had to be safe, not just work. I built it in six small steps: finding Macs nearby, sending links and text, sending files with previews, progress and a cancel button, remembering trusted Macs, and the Send To box.
+Engineering it with Claude Code was one of the most challenging parts of the project. Since this feature lets another device send things to your Mac, it had to be safe, not just work. I built it in six small steps: finding Macs nearby, sending links and text, sending files with previews, progress and a cancel button, remembering trusted Macs, and the Send To box.
 
 Then I finished by testing it against a fake “hostile” Mac that tried to break it, followed by a security review and a couple of fixes. Offers are capped at 50 items and 1 GB at a time, and you can set Polka to receive only from Macs you’ve remembered, so no one else can even see you. It was a good reminder that the features that look simplest on the surface often need the most care underneath.
 
+{/* Re-take for 2.6: only the header has changed */}
 <CaseMedia variant="card" caption="The Nearby Sharing tab: your name, who can send to you, and the Macs you trust" images={[
   { src: "polka-nearby-settings.png", alt: "The open shelf above the Polka Settings window on its Nearby Sharing tab: Share with Macs Nearby switched off, the name CEO of Polka, Receive From set to Everyone, and under Remembered Macs, “No remembered Macs yet” with a Remember a Nearby Mac button", retina: true },
 ]} />
 
 </CaseDetail>
 
-<CaseDetail title="Folders">
+<CaseDetail title="Picture tools: designing them">
 
-My shelf quickly filled up with job search links, my resume, portfolio and project files, and it started to look a lot like the cluttered Desktop I was trying to escape. Now you can create folders right on the shelf and sort items into them.
+Once my screenshots and pictures lived on the shelf, I kept leaving Polka for small jobs: pulling the text out of a screenshot, cutting out a background, converting a HEIC photo, or shrinking a file to fit an upload limit. So I put those jobs where the pictures already were. Right-click a picture on the shelf and you get five more choices: **Copy Text from Image**, **Remove Background**, **Enhance Image Quality** at 2x or 4x, **Convert Image** to JPEG, PNG or HEIC, and **Reduce File Size**.
 
-{/* Image to add: the shelf with a few folders on it. When it's here, put both in one block:
-   variant="stack", caption "Folders on the shelf, and one opened, with the path at the top",
-   polka-folders.png first.
-<CaseMedia variant="card" caption="Folders on the shelf" images={[
-  { src: "polka-folders.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+{/* Image to add: a picture's right-click menu, with its five picture tools
+<CaseMedia variant="card" caption="Right-click a picture for five more choices" images={[
+  { src: "polka-image-menu.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
 ]} />
 */}
 
-<CaseMedia variant="card" caption="Inside a folder, the path at the top shows where you are" images={[
-  { src: "polka-folder-open.png", alt: "The shelf inside a folder called Work, with “Polka / Work” at the top and a Portfolio link inside it", retina: true },
-]} />
+They all follow the same few rules, so you only have to learn them once. Your original is never changed. The new picture is saved next to it, with a name that says what happened, like “photo no bg.png” or “photo 2x.jpg”, and it joins the shelf right after the original. Each tool works on every selected picture at once, and the tile says “Enhancing…” or “Reducing…” while it works.
 
-I designed them to feel familiar: double-click a folder to open it, and the path at the top shows where you are and takes you back. Each folder keeps its own order and pinned items, and a folder you want to take somewhere can be compressed into a single .zip file.
-
-{/* Image to add: folders under the drop area while something is dragged to the notch
-<CaseMedia variant="card" caption="Drag something to the notch and drop it straight into a folder" images={[
-  { src: "polka-folder-drop.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+{/* Image to add: a photo after Remove Background, with the original under "See how it was before"
+<CaseMedia variant="card" caption="Remove Background keeps what’s in front, on a see-through background" images={[
+  { src: "polka-remove-bg.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
 ]} />
+<BeforeAfter id="remove-bg-before" variant="card" image={{ src: "polka-remove-bg-before.png", alt: "[YOUR DESCRIPTION OF THE ORIGINAL PHOTO]", retina: true }} />
 */}
 
-When you drag something up to the notch, your folders appear under the drop area, so you can drop it straight where it belongs. Folders only live inside Polka, so nothing gets created or moved in Finder.
+{/* Clip to add: Copy Text from Image on a screenshot, then the text pasted into Notes
+<CaseVideo src="polka-copy-text.mp4" poster="polka-copy-text-poster.png" radius="0 0 20px 20px"
+  caption="Copy Text from Image reads the text in any language, ready to paste"
+  label="[YOUR DESCRIPTION OF THE CLIP]" />
+*/}
+
+**Reduce File Size** works on PDFs, videos and audio too, and tells you how much space it saved. If the copy wouldn’t be at least 5% smaller, Polka doesn’t keep it, so you never end up with a “smaller” file that isn’t.
+
+{/* Image to add: the shelf telling you how much space Reduce File Size saved
+<CaseMedia variant="card" caption="Polka tells you how much space it saved" images={[
+  { src: "polka-reduced.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
 
 </CaseDetail>
 
-<CaseDetail title="Everything else in 2.0">
+<CaseDetail title="Picture tools: engineering them">
 
-<CaseMedia variant="card" caption="The right-click menu in 2.0" images={[
-  { src: "polka-menu-v2.png", alt: "Resume.pdf right-clicked on the shelf, with a menu of Quick Look, Get Info, Copy, Rename, Share, Move To, Unpin, Keep a Copy and Remove", retina: true },
+Everything happens on your Mac, so nothing you edit is ever uploaded. Copy Text from Image and Remove Background use Apple’s Vision framework, which reads text in any language and finds the person, pet or product in front.
+
+Enhance Image Quality was the most interesting part. It runs Real-ESRGAN, an open-source model for sharpening photos, which I converted to Core ML with a small Python script so it runs on the Mac’s own chips. A photo goes through in 512-pixel tiles, each with a 40-pixel margin around it, a little more than the model looks at, so the tiles join with no visible seams. Results stop at 100 megapixels, so a large photo may only go 2x.
+
+{/* Image to add: a small photo after Enhance 4x, with the original under "See how it was before"
+<CaseMedia variant="card" caption="Enhance Image Quality makes a small, blurry photo four times larger" images={[
+  { src: "polka-enhance.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
 ]} />
+<BeforeAfter id="enhance-before" variant="card" image={{ src: "polka-enhance-before.png", alt: "[YOUR DESCRIPTION OF THE ORIGINAL PHOTO]", retina: true }} />
+*/}
 
-The rest of the update makes the shelf work even more like Finder. Polka also tells you when something is already on the shelf instead of adding it twice, Shift-click selects a range of items, and the Settings window got General and Nearby Sharing tabs, like System Settings.
+Reduce File Size has one balanced setting instead of a row of sliders: pictures at a little lower quality and at most 3000 pixels across, PDFs with lighter pictures inside while their text stays sharp, videos as HEVC at up to 1080p, and audio like WAV as AAC.
+
+</CaseDetail>
+
+<CaseDetail title="Clean: designing it">
+
+A full disk is the other kind of mess on a Mac. I wanted the parts of CleanMyMac people use most, right from the notch. So a small glass broom sits next to the coffee cup on the open shelf. I drew it by hand, since Apple’s symbols don’t have a broom, and clicking it sweeps it from side to side, kicking up a little dust, before the shelf turns into **Clean**.
+
+{/* Clip to add: the broom sweeping and the shelf turning into Clean
+<CaseVideo src="polka-broom.mp4" poster="polka-broom-poster.png" radius="0 0 20px 20px"
+  caption="Click the broom and the shelf turns into Clean"
+  label="[YOUR DESCRIPTION OF THE CLIP]" />
+*/}
+
+Clean is a page of the shelf, like a folder: the top reads “Polka / Clean”, and clicking Polka takes you back, the same way you leave a folder. It keeps the shelf’s size, with three tabs and a search:
 
 <CaseFeatures reveal={false} items={[
-  "Copy and paste with ⌘C and ⌘V right on the shelf",
-  "Rename the actual file or edit a link’s address",
-  "Compress a folder into a single .zip file",
-  "Get Info, just like in Finder",
+  "Tidy Up: caches, logs, crash reports and Xcode’s build files you don’t need",
+  "Explorer: what takes up room in your home folder, biggest first",
+  "Uninstaller: an app together with everything it left behind",
+  "Search, after Notion’s: the magnifier stretches into a field",
 ]} />
+
+{/* Images to add: one of each tab. variant="stack" keeps them one under the other
+<CaseMedia variant="card stack" caption="Tidy Up, Explorer with search open, and an app in the Uninstaller" images={[
+  { src: "polka-tidy-up.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+  { src: "polka-explorer.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+  { src: "polka-uninstaller.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+Clean always asks first, on a card right inside the shelf, and what it removes goes to the Trash, so you can put it back until you empty it. The Uninstaller is the one exception: like CleanMyMac, it deletes an app for good, so its question is in red.
+
+</CaseDetail>
+
+<CaseDetail title="Clean: keeping it safe">
+
+A cleaner that deletes the wrong thing once is never trusted again. So before Clean could remove anything, I built one list of protected places that every part of it checks, after CleanMyMac’s Safety Database: your passwords, mail, messages, contacts, calendars, photo and music libraries, documents you haven’t saved, Apple’s apps’ data and your SSH keys. Clean never moves or deletes those, and right-clicking one in Explorer says why it’s kept.
+
+{/* Image to add: Explorer's right-click on a protected folder, saying why it's kept
+<CaseMedia variant="card" caption="Protected places can’t be removed, and Polka says why" images={[
+  { src: "polka-protected.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+The rest of the care is in the details. Tidy Up leaves alone what macOS and your open apps are using, and checks again just before it moves anything. iPhone and iPad backups stay unchecked unless you check them, since they can’t be made again. A file in iCloud Drive or Dropbox can go, but Polka tells you first that it goes from your other devices too.
+
+The Uninstaller finds what an app left behind by its ID, and leaves alone files that belong to another app you still have. Apps installed for every user need your administrator password, which macOS asks for in its own window, so Polka never sees it, and if you cancel, nothing is deleted.
+
+</CaseDetail>
+
+<CaseDetail title="The small things">
+
+Some of my favorite parts of Polka are the smallest. A coffee cup sits just left of the notch on the open shelf. Click it and your display stays awake, like running `caffeinate -d` in Terminal. The cup turns brown with a puff of steam while it’s on, and quitting Polka always lets the display sleep again.
+
+{/* Clip to add: the coffee cup turning brown with a puff of steam
+<CaseVideo src="polka-coffee.mp4" poster="polka-coffee-poster.png" radius="0 0 20px 20px"
+  caption="Click the coffee cup and your display stays awake"
+  label="[YOUR DESCRIPTION OF THE CLIP]" />
+*/}
+
+Since Polka isn’t on the App Store, people had no way to know a new version was out. Now it checks every few hours, and when there’s one, “New update available” shows under the notch, and a blue **Update** button takes the place of the broom and coffee cup on the open shelf.
+
+{/* Image to add: "New update available" under the notch, and the blue Update button on the open shelf
+<CaseMedia variant="card stack" caption="A new version shows up under the notch, then as a button on the shelf" images={[
+  { src: "polka-update-notice.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+  { src: "polka-update-button.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+And for anyone who gets stuck, **Polka Help** (⌘?) explains every feature, with a search box, a page of keyboard shortcuts and what’s new in each version. Its topics also show up when you search the Help menu, like in any Mac app.
+
+{/* Image to add: the Polka Help window
+<CaseMedia variant="card" caption="Polka Help, with every feature explained" images={[
+  { src: "polka-help.png", alt: "[YOUR DESCRIPTION OF THE IMAGE]", retina: true },
+]} />
+*/}
+
+</CaseDetail>
+
+<CaseDetail title="Private by design">
+
+Everything stays on your Mac, with no accounts and no cloud. The picture tools run on your Mac too, so nothing you edit is uploaded. Apart from sending to Macs you choose, Polka only goes online to fetch link previews, which never reach into your local network, and to ask GitHub whether a newer version is out. Nothing you put on the shelf ends up in the app’s logs.
 
 </CaseDetail>
 
@@ -320,7 +507,7 @@ The rest of the update makes the shelf work even more like Finder. Polka also te
 
 <CaseSection title="Impact: Designed, built, shipped, and my Desktop is finally clean (mostly)" afterRule>
 
-Polka was built for me first, so I honestly didn’t expect more than 20 people to start using it within a couple of weeks. It went from an idea and a Figma prototype to v1.0 in about a week, and to v2.0, with Nearby Sharing and folders, a week after that. It’s now the first place I drop a file instead of the Desktop. Along the way I delivered a PRD, a Figma mock-up and prototype, a native macOS app, a user guide in the README, and two free, open-source releases under the MIT license. I’m planning to keep improving it, so feature ideas are always welcome.
+Polka was built for me first, so I honestly didn’t expect more than 20 people to start using it within its first few weeks. It went from an idea and a Figma prototype to v1.0 in about a week, then to v2.6 three weeks after that, with Nearby Sharing, folders, picture tools and Clean added along the way. It’s now the first place I drop a file instead of the Desktop. Along the way I delivered three PRDs, a Figma mock-up and prototype, a native macOS app, a user guide in the README and in Polka Help, and 11 free, open-source releases under the MIT license. Polka now tells people when a new version is out, and I’m planning to keep improving it, so feature ideas are always welcome.
 
 **Try it:** download Polka from the <a class="link" href="https://github.com/maksimds/Polka/releases" target="_blank" rel="noopener">Releases page on GitHub</a>.
 
