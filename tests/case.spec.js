@@ -127,8 +127,10 @@ test('"Hide demo" on Polka sits right under "Polka on GitHub", the clip is open 
 
 test('Polka\'s clips play while they are in view, and with less motion stay still with their controls', async ({ page }) => {
   await page.goto('projects/polka-case-study.html');
+  // Every <CaseVideo> in polka.mdx: Add Link, dust, folders, folder drop, glass, Remove Background,
+  // Reduce File Size, Enhance, the broom and Tidy Up. Change it when a clip comes or goes.
   const clips = page.locator('.case-detail video[data-loop]');
-  await expect(clips).toHaveCount(2);
+  await expect(clips).toHaveCount(10);
   for (const clip of await clips.all()) {
     await expect(clip).toHaveAttribute('aria-label', /\S/);
     await expect(clip).toHaveAttribute('poster', /\.webp$/);
