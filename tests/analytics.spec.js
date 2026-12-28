@@ -1,5 +1,5 @@
-// Checks that Google Analytics counts every page on the live site, and only there. Each page must load
-// js/analytics.js (public/js/analytics.js in the repository). On dmaksimoff.com the tag must start with
+// Checks that Google Analytics counts visits on the live site, and only there. That every page loads
+// js/analytics.js (public/js/analytics.js in the repository) is checked by scripts/check-pages.mjs. On dmaksimoff.com the tag must start with
 // the Measurement ID (skipped while the ID is empty, which turns Analytics off); on any other address
 // (your own previews, these checks) nothing may go to Google. The live address is faked: the browser
 // is handed the built files in dist/ as if they came from
@@ -7,18 +7,11 @@
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { dist, pages } = require('./helpers');
+const { dist } = require('./helpers');
 
 const root = path.join(__dirname, '..');
 const GOOGLE = /^https:\/\/www\.googletagmanager\.com\//;
 const id = fs.readFileSync(path.join(root, 'public/js/analytics.js'), 'utf8').match(/MEASUREMENT_ID = '([^']*)'/)[1];
-
-test('every page loads Google Analytics', async ({ page }) => {
-  for (const url of pages) {
-    await page.goto(url);
-    await expect(page.locator('head script[src$="js/analytics.js"]'), url).toHaveCount(1);
-  }
-});
 
 test('on dmaksimoff.com, Google Analytics starts with the Measurement ID', async ({ page }) => {
   test.skip(!id, 'no Measurement ID in js/analytics.js yet, so Analytics is off');
