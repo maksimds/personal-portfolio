@@ -408,30 +408,57 @@ html:not(.js) .help__stamp { display: none; }
 }
 .is-stamping,
 .is-stamping * { cursor: copy !important; }
-/* The emote it drops: a round white sticker that pops in, then fades after two seconds */
+/* The emote it drops: a round white sticker that pops in and stays, with a × at its top right corner
+   that removes it. It sits in the board's layer (--x from its middle, --y from its top), so it moves
+   with the board, under the pills. Clicks go through it to what's below, except on the ×. */
 .emote {
-  position: fixed;
-  z-index: 200;
+  --size: 44px;
+  --edge: calc(var(--size) / 2 + 14px);   /* room for the × and the area round it, so it never widens the page */
+  position: absolute;
+  left: clamp(var(--edge), calc(50% + var(--x)), calc(100% - var(--edge)));
+  top: clamp(var(--edge), var(--y), calc(100% - var(--edge)));
+  z-index: 25;                 /* over the board's objects and lines, under the made-up cursors */
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  pointer-events: none;
+  animation: emote 0.3s var(--ease-out);
+}
+.emote--canvas { --size: 56px; }   /* about 44px on screen at the 75% and 80% the canvases open at */
+.is-canvas .emote:not(.emote--canvas),
+html:not(.is-canvas) .emote--canvas { display: none; }
+.emote__face {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
+  height: 100%;
   border-radius: 50%;
   background: #fff;
   box-shadow: var(--shadow-float);
-  font-size: 22px;
+  font-size: calc(var(--size) / 2);
   line-height: 1;
   rotate: var(--tilt, 0deg);
-  pointer-events: none;
-  animation: emote 2s var(--ease-out) forwards;
 }
+.emote__remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--charcoal);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.emote__remove::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }   /* easier to hit than it looks */
 @keyframes emote {
   0% { opacity: 0; scale: 0.4; }
-  8% { opacity: 1; scale: 1.15; }
-  14% { scale: 1; }
-  80% { opacity: 1; translate: 0 0; }
-  100% { opacity: 0; translate: 0 -12px; }
+  60% { opacity: 1; scale: 1.15; }
+  100% { scale: 1; }
 }
 
 /* Zoom pill and the "?" button (bottom right) */
