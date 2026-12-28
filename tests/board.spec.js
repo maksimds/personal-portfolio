@@ -199,6 +199,17 @@ test.describe('the home page on a desktop', () => {
     expect(Math.abs(turblend.left - polka.left)).toBeLessThan(4);
   });
 
+  test('dōTERRA\'s card plays a scroll through its redesigned site, as big as Polka\'s clip, once it\'s in view', async ({ page }) => {
+    const card = page.locator('#work .work-card').first();
+    const clip = card.locator('.work-card__thumb video');
+    await expect(clip).toHaveAttribute('src', '/videos/doterra-card.mp4');
+    await expect(clip).toHaveAttribute('aria-hidden', 'true');
+    const size = (video) => video.evaluate((v) => [v.offsetWidth, v.offsetHeight]);
+    expect(await size(clip)).toEqual(await size(page.locator('#side-projects .work-card').first().locator('.work-card__thumb video')));
+    await card.locator('.work-card__link').focus();    // the board moves to what's tabbed to
+    await expect.poll(() => clip.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
+  });
+
   test('the sections and the footer start where the layout puts them, the footer clear of "Side projects"', async ({ page }) => {
     // Once everything has dropped in, which moves it a few pixels
     await page.waitForFunction(() => document.getAnimations().every((a) => a.animationName !== 'drop-in' || a.playState === 'finished'));
