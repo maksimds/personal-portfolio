@@ -55,8 +55,11 @@ const person = {
             desc={project.data.listDescription} thumb={project.data.thumb} wide={project.data.thumbWide} video={project.data.thumbVideo}
             logoInset={project.data.thumbInset} logoRadius={project.data.thumbRadius} tilt={project.data.published ? undefined : tilts[i % tilts.length]} />
         ))}
-        {/* The Focal tile, with the same margin as the other logos; the hit area matches its rounded corners */}
-        <ProjectCard name="Focal" desc="Founding designer at a tech start-up" thumb="focal-logo.png" logoInset="21.4% 22%" logoRadius="16%" tilt={1.1} />
+        {/* Focal: the 3D animation from the top of its website, playing in a loop, as tall as the
+            other logos' marks (the empty space above and below the phone cropped off). The hit
+            area is the clip, its corners rounded like it. */}
+        <ProjectCard name="Focal" desc="Founding designer at a tech start-up" thumb="focal-logo.png" wide
+          video={{ src: 'focal-card.mp4', poster: 'focal-card-poster.png' }} logoInset="24px" logoRadius="4px" tilt={1.1} />
       </ul>
     </Section>
 
