@@ -115,6 +115,46 @@ test.describe('the home page on a desktop', () => {
     await expect.poll(() => layer(page)).toEqual({ x: before.x - 100, y: before.y - 60, zoom: 0.75 });
   });
 
+  test('a stamp sticks to the board as it pans and zooms, until its × or a reload', async ({ page }) => {
+    const emotes = page.locator('.emote');
+    const middle = () => emotes.first().evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + box.height / 2) };
+    });
+    const stamp = async (x, y) => {
+      await page.locator('[data-tool="stamp"]').click();
+      await page.mouse.click(x, y);
+    };
+    await stamp(1300, 500);
+    await expect.poll(middle).toEqual({ x: 1300, y: 500 });
+    await page.mouse.wheel(120, 100);
+    await expect.poll(middle).toEqual({ x: 1180, y: 400 });
+
+    // Zoomed on the middle of the stamp, it stays there and grows with the board
+    const width = () => emotes.first().evaluate((el) => el.getBoundingClientRect().width);
+    await expect.poll(width).toBeCloseTo(56 * 0.75, 1);   // once it has popped in
+    await page.mouse.move(1180, 400);
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -20);
+    await page.keyboard.up('Control');
+    await expect.poll(width).toBeGreaterThan(56 * 0.75 * 1.1);
+    expect(await middle()).toEqual({ x: 1180, y: 400 });
+
+    // It used to fade after two seconds
+    await page.waitForTimeout(2500);
+    await expect(emotes).toHaveCount(1);
+    await expect(emotes.first()).toHaveCSS('opacity', '1');
+
+    await stamp(1000, 600);
+    await expect(emotes).toHaveCount(2);
+    await emotes.first().getByRole('button', { name: 'Remove 👍 stamp' }).click();
+    await expect(emotes).toHaveCount(1);
+    await expect(emotes).toHaveText('⭐');
+    await page.reload();
+    await expect(page.locator('.intro__title')).toBeInViewport();
+    await expect(emotes).toHaveCount(0);
+  });
+
   test('with reduced motion, stickies sit straight and the cursors are gone', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(page.locator('.intro .sticky').first()).toHaveCSS('rotate', 'none');

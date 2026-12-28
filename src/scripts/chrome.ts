@@ -89,14 +89,16 @@ function initShortcuts(): void {
 }
 
 /* The stamp: choosing it arms the next click anywhere on the board, which drops an emote there
-   that pops in and fades after two seconds. That click does nothing else (a link under it isn't
-   followed). Escape, or clicking the chrome, puts the stamp down. The button is hidden with
-   reduced motion (CSS), so none of this runs then. */
+   that stays until its × is pressed or the page is reloaded. It's part of the board's layer, so it
+   pans, zooms and scrolls with it. That click does nothing else (a link under it isn't followed).
+   Escape, or clicking the chrome or another emote's ×, puts the stamp down. The button is hidden
+   with reduced motion (CSS), so none of this runs then. */
 const EMOTES = ['👍', '⭐', '❤️', '🎉', '👀', '🔥'];
 
 function initStamp(): void {
   const button = document.querySelector<HTMLElement>('[data-tool="stamp"]');
-  if (!button) return;
+  const layer = document.querySelector<HTMLElement>('.board__layer');
+  if (!button || !layer) return;
   let armed = false;
   let next = 0;
 
@@ -106,6 +108,42 @@ function initStamp(): void {
     button!.setAttribute('aria-pressed', String(on));
   }
 
+  // Puts the next emote on the board, under this point of the screen
+  function drop(clientX: number, clientY: number): void {
+    const symbol = EMOTES[next++ % EMOTES.length]!;
+    const emote = document.createElement('span');
+    emote.className = 'emote';
+    // A place on the canvas means nothing on the page that scrolls, and the other way round, so
+    // each emote only shows in the layout it was dropped on (CSS)
+    emote.classList.toggle('emote--canvas', root.classList.contains('is-canvas'));
+    // In the layer's own units, as if it weren't zoomed; across, from its middle, where a page
+    // that scrolls keeps its column when the window changes width
+    const box = layer!.getBoundingClientRect();
+    const zoom = box.width / layer!.offsetWidth || 1;
+    emote.style.setProperty('--x', (clientX - box.left - box.width / 2) / zoom + 'px');
+    emote.style.setProperty('--y', (clientY - box.top) / zoom + 'px');
+    emote.style.setProperty('--tilt', (Math.random() * 24 - 12).toFixed(1) + 'deg');
+
+    const face = document.createElement('span');
+    face.className = 'emote__face';
+    face.setAttribute('aria-hidden', 'true');
+    face.textContent = symbol;
+
+    const remove = document.createElement('button');
+    remove.className = 'emote__remove';
+    remove.type = 'button';
+    remove.setAttribute('aria-label', `Remove ${symbol} stamp`);
+    remove.innerHTML = '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m2 2 6 6M8 2 2 8"/></svg>';
+    remove.addEventListener('click', (e) => {
+      emote.remove();
+      // Pressed with the keyboard, the focus would be lost with it: back to the tool
+      if (e.detail === 0) button!.focus();
+    });
+
+    emote.append(face, remove);
+    layer!.appendChild(emote);
+  }
+
   button.addEventListener('click', () => arm(!armed));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && armed) arm(false);
@@ -113,19 +151,11 @@ function initStamp(): void {
   document.addEventListener('click', (e) => {
     if (!armed || !(e.target instanceof Element) || button.contains(e.target)) return;
     arm(false);
-    // A click on the chrome just picks something else
-    if (e.target.closest('.chrome, .menu, .mobile-menu')) return;
+    // A click on the chrome just picks something else, and one on an emote's × removes it
+    if (e.target.closest('.chrome, .menu, .mobile-menu, .emote__remove')) return;
     e.preventDefault();
     e.stopPropagation();
-    const emote = document.createElement('span');
-    emote.className = 'emote';
-    emote.setAttribute('aria-hidden', 'true');
-    emote.textContent = EMOTES[next++ % EMOTES.length]!;
-    emote.style.left = e.clientX + 'px';
-    emote.style.top = e.clientY + 'px';
-    emote.style.setProperty('--tilt', (Math.random() * 24 - 12).toFixed(1) + 'deg');
-    document.body.appendChild(emote);
-    emote.addEventListener('animationend', () => emote.remove());
+    drop(e.clientX, e.clientY);
   }, true);
 }
 
