@@ -1,13 +1,14 @@
 {
   "name": "personal-portfolio",
   "private": true,
-  "description": "Personal portfolio site, built with Astro. `npm run dev` previews it, `npm run build` builds it into dist/, `npm test` builds it and runs the checks.",
+  "description": "Personal portfolio site, built with Astro. `npm run dev` previews it, `npm run build` builds it into dist/, `npm test` builds it and runs all the checks, the browser ones included.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "npm run build && npm run test:html && npm run test:browser",
+    "test": "npm run build && npm run test:pages && npm run test:html && npm run test:browser",
+    "test:pages": "node scripts/check-pages.mjs",
     "test:html": "html-validate \"dist/**/*.html\"",
     "test:browser": "playwright test"
   },

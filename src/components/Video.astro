@@ -5,11 +5,16 @@
 // at (half its pixels, or height if given) and is what's seen until the clip plays, and instead of
 // it for visitors who've asked for less motion (who get the controls to play it themselves, unless
 // noControls, as inside a link).
+// A clip with a transparent background needs two files, as no one format is see-through everywhere:
+// src is a .webm (VP9) for Chrome, Edge and Firefox, and safariSrc a .mov (HEVC) for Safari, which
+// would show the .webm on black. Safari's is listed first; the others skip it for its type.
 import { getImage } from 'astro:assets';
 import { getImageFile } from '../data/images';
 
 interface Props {
   src: string;
+  // The same clip for Safari, when it has a transparent background
+  safariSrc?: string;
   poster: string;
   // What the clip shows, for screen readers
   label?: string;
@@ -19,13 +24,16 @@ interface Props {
   class?: string;
   style?: string;
 }
-const { src, poster, label, height, noControls = false, class: className, style } = Astro.props;
+const { src, safariSrc, poster, label, height, noControls = false, class: className, style } = Astro.props;
 const file = getImageFile(poster);
 const h = height ?? Math.round(file.height / 2);
 const w = Math.round((file.width * h) / file.height);
 const still = await getImage({ src: file, format: 'webp', width: Math.min(file.width, w * 2) });
 ---
-<video class={className} src={`/videos/${src}`} poster={still.src} width={w} height={h}
+<video class={className} src={safariSrc ? undefined : `/videos/${src}`} poster={still.src} width={w} height={h}
   style={[`aspect-ratio: ${file.width} / ${file.height}`, style].filter(Boolean).join('; ')}
   muted loop playsinline preload="none" disablepictureinpicture
-  aria-label={label} aria-hidden={label ? undefined : 'true'} data-loop data-controls={noControls ? undefined : ''}></video>
+  aria-label={label} aria-hidden={label ? undefined : 'true'} data-loop data-controls={noControls ? undefined : ''}>{safariSrc && <Fragment>
+  <source src={`/videos/${safariSrc}`} type="video/quicktime" />
+  <source src={`/videos/${src}`} type="video/webm" />
+</Fragment>}</video>

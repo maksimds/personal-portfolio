@@ -158,6 +158,24 @@ test.describe('the home page on a desktop', () => {
       expect(await clip.evaluate((v) => v.offsetHeight)).toBe(64);
       if (canPlay) await expect.poll(() => clip.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
     }
+    // Focal's (its website's 3D animation) is as big as Polka's and has a transparent background:
+    // Safari's file comes first, and any other browser skips it and plays the .webm, see-through
+    // in its top right corner, where nothing is as it starts
+    const focal = page.locator('#work .work-card').nth(2).locator('.work-card__thumb video');
+    await expect(focal).toHaveAttribute('aria-hidden', 'true');
+    expect(await focal.locator('source').evaluateAll((all) => all.map((s) => s.getAttribute('src')))).toEqual(['/videos/focal-card.mov', '/videos/focal-card.webm']);
+    const size = (clip) => clip.evaluate((v) => [v.offsetWidth, v.offsetHeight]);
+    expect(await size(focal)).toEqual(await size(page.locator('#side-projects .work-card').first().locator('.work-card__thumb video')));
+    await expect.poll(() => focal.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
+    expect(await focal.evaluate((v) => v.currentSrc)).toMatch(/focal-card\.webm$/);
+    expect(await focal.evaluate((v) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = v.videoWidth;
+      canvas.height = v.videoHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(v, 0, 0);
+      return context.getImageData(v.videoWidth - 4, 3, 1, 1).data[3];
+    })).toBe(0);
 
     const boxes = await page.evaluate(() => {
       const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
@@ -179,6 +197,17 @@ test.describe('the home page on a desktop', () => {
     for (const card of [lynea, kalorie]) expect(Math.abs(card.top - polka.top)).toBeLessThan(4);
     expect(turblend.top).toBeGreaterThan(polka.bottom);
     expect(Math.abs(turblend.left - polka.left)).toBeLessThan(4);
+  });
+
+  test('dōTERRA\'s card plays a scroll through its redesigned site, as big as Polka\'s clip, once it\'s in view', async ({ page }) => {
+    const card = page.locator('#work .work-card').first();
+    const clip = card.locator('.work-card__thumb video');
+    await expect(clip).toHaveAttribute('src', '/videos/doterra-card.mp4');
+    await expect(clip).toHaveAttribute('aria-hidden', 'true');
+    const size = (video) => video.evaluate((v) => [v.offsetWidth, v.offsetHeight]);
+    expect(await size(clip)).toEqual(await size(page.locator('#side-projects .work-card').first().locator('.work-card__thumb video')));
+    await card.locator('.work-card__link').focus();    // the board moves to what's tabbed to
+    await expect.poll(() => clip.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
   });
 
   test('the sections and the footer start where the layout puts them, the footer clear of "Side projects"', async ({ page }) => {

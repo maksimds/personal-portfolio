@@ -19,8 +19,8 @@ interface Props {
   // marks, and as wide as it needs to be
   wide?: boolean;
   // A clip that plays in a loop in place of the picture, at the same height (a wide one):
-  // src in public/videos/, poster its still in src/assets/images/
-  video?: { src: string; poster: string };
+  // src in public/videos/, poster its still in src/assets/images/ (safariSrc: see Video.astro)
+  video?: { src: string; safariSrc?: string; poster: string };
   // A slight turn in degrees, on a page laid out as a canvas (for the "coming soon" stickies)
   tilt?: number;
 }
@@ -33,7 +33,7 @@ const thumbStyle = [logoInset && `--logo-inset: ${logoInset}`, logoRadius && `--
   <Link class="work-card__link" href={href}>
     {thumb && <div class:list={['work-card__thumb', { 'work-card__thumb--wide': wide }]} style={thumbStyle}>
       {video
-        ? <Video src={video.src} poster={video.poster} height={64} noControls />
+        ? <Video src={video.src} safariSrc={video.safariSrc} poster={video.poster} height={64} noControls />
         : <Img src={thumb} alt="" sizes={wide ? '124px' : '112px'} />}
     </div>}
     <span class="work-card__name">{name}</span>

@@ -1,4 +1,5 @@
-// Browser checks for the site: `npm run test:browser` (on GitHub, see .github/workflows/checks.yml).
+// Browser checks for the site: `npm run test:browser`. They run on your Mac only, not on GitHub, where
+// they took minutes and sometimes failed on timing alone.
 // The tests themselves are in tests/.
 const { defineConfig } = require('@playwright/test');
 
@@ -8,15 +9,12 @@ module.exports = defineConfig({
   testDir: 'tests',
   timeout: 60_000,
   expect: { timeout: 10_000 },           // a busy machine can draw the animations slowly; a real failure still fails
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,       // one retry on GitHub, so a hiccup on their machine doesn't fail a run
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  reporter: 'list',
 
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
-    // On your Mac the checks use your own Google Chrome, so there's nothing to download.
-    // On GitHub they use Playwright's Chromium, which the workflow installs.
-    channel: process.env.CI ? undefined : 'chrome',
+    // Your own Google Chrome, so there's nothing to download
+    channel: 'chrome',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
@@ -25,7 +23,7 @@ module.exports = defineConfig({
   webServer: {
     command: `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory dist`,
     url: `http://127.0.0.1:${PORT}/index.html`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true,
     stderr: 'ignore',                    // the server logs every request; keep the output to the results
   },
 

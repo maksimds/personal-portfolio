@@ -16,6 +16,20 @@ permissions:
   contents: read
 
 jobs:
+  # Nothing to do with the email: GitHub deletes a cache nobody has used for 7 days, so this uses the
+  # deploy's resized images once a day. Without them a deploy resizes every image again, which takes
+  # a minute or more (see deploy.yml).
+  keep-images:
+    name: Keep the resized images for the next deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v6
+        with:
+          path: node_modules/.astro
+          key: astro-cache-${{ runner.os }}-none
+          restore-keys: astro-cache-${{ runner.os }}-
+
   report:
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -1,8 +1,8 @@
-# Runs the site's checks on GitHub after every push to a branch other than main, so a broken page shows
-# up as a red ✗ next to the commit instead of on the live site. A pull request shows the result of its
-# branch's last push, so pull requests don't start a second run. The same checks run on your Mac with
-# `npm test`. Pushes to main are checked by deploy.yml, which runs these same checks before publishing,
-# so they aren't run twice there.
+# Checks every push to a branch other than main, in under a minute, so a broken page shows up as a red ✗
+# next to the commit before it's merged: the site builds, no link or file is missing and the HTML is
+# valid. A pull request shows the result of its branch's last push, so pull requests don't start a second
+# run. None of it needs a browser or depends on timing, so a red ✗ means something is really broken. The
+# browser checks run on your Mac, with `npm test`.
 name: Site checks
 
 on:
@@ -10,10 +10,18 @@ on:
     branches-ignore: [main]
   workflow_dispatch:       # adds a "Run workflow" button on the Actions tab
 
+# A new push to a branch replaces the run of the one before it
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,7 +33,7 @@ jobs:
           cache: npm
 
       - name: Install Astro and the check tools
-        run: npm ci
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       # Astro keeps the images it has resized in node_modules/.astro: reusing them saves about a minute
       - name: Reuse resized images from the last build
@@ -38,21 +46,8 @@ jobs:
       - name: Build the site
         run: npm run build
 
+      - name: Check links and files
+        run: npm run test:pages
+
       - name: Check the HTML is valid
         run: npm run test:html
-
-      - name: Install the test browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Check links, files and animations in a browser
-        run: npm run test:browser
-
-      # When something fails: a report with a screenshot and a step-by-step trace of each failed check,
-      # downloadable from the run's page on the Actions tab.
-      - name: Keep the report
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 14
