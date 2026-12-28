@@ -55,11 +55,10 @@ const person = {
             desc={project.data.listDescription} thumb={project.data.thumb} wide={project.data.thumbWide} video={project.data.thumbVideo}
             logoInset={project.data.thumbInset} logoRadius={project.data.thumbRadius} tilt={project.data.published ? undefined : tilts[i % tilts.length]} />
         ))}
-        {/* Focal: the 3D animation from the top of its website, playing in a loop, as tall as the
-            other logos' marks (the empty space above and below the phone cropped off). The hit
-            area is the clip, its corners rounded like it. */}
+        {/* Focal: the 3D animation from the top of its website, playing in a loop on a transparent
+            background, as big as Polka's clip. The hit area is the clip. */}
         <ProjectCard name="Focal" desc="Founding designer at a tech start-up" thumb="focal-logo.png" wide
-          video={{ src: 'focal-card.mp4', poster: 'focal-card-poster.png' }} logoInset="24px" logoRadius="4px" tilt={1.1} />
+          video={{ src: 'focal-card.webm', safariSrc: 'focal-card.mov', poster: 'focal-card-poster.png' }} logoInset="24px" tilt={1.1} />
       </ul>
     </Section>
 

@@ -145,21 +145,37 @@ test.describe('the home page on a desktop', () => {
     await expect(page.locator('#work-title')).toHaveText('Work');
     await expect(page.locator('#side-projects-title')).toHaveText('Side projects');
     await expect(page.locator('#side-projects .work-card').first()).toContainText('Designed and developed a macOS app that lives in the notch');
-    // Polka's card (its demo playing, rather than a logo) leads to its case study. Its clip,
-    // Lynea's and Kalorie's (each prototype in its phone frame), and Focal's in "Work" (its
-    // website's 3D animation) are as tall as the logos' marks and aren't read out (the card is
-    // named by the project)
+    // Polka's card (its demo playing, rather than a logo) leads to its case study. Its clip, and
+    // Lynea's and Kalorie's (each prototype in its phone frame), are as tall as the logos' marks
+    // and aren't read out (the card is named by the project)
     await expect(page.locator('#side-projects .work-card').first().locator('.work-card__link')).toHaveAttribute('href', '/projects/polka-case-study.html');
     await expect(page.locator('#side-projects .work-card').first().locator('.work-card__thumb--wide')).toHaveCount(1);
     const canPlay = await page.evaluate(() => !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'));
-    for (const [id, i, src] of [['work', 2, '/videos/focal-card.mp4'], ['side-projects', 0, '/videos/polka-card.mp4'],
-      ['side-projects', 1, '/videos/lynea-card.mp4'], ['side-projects', 2, '/videos/kalorie-card.mp4']]) {
-      const clip = page.locator(`#${id} .work-card`).nth(i).locator('.work-card__thumb video');
+    for (const [i, src] of [[0, '/videos/polka-card.mp4'], [1, '/videos/lynea-card.mp4'], [2, '/videos/kalorie-card.mp4']]) {
+      const clip = page.locator('#side-projects .work-card').nth(i).locator('.work-card__thumb video');
       await expect(clip).toHaveAttribute('src', src);
       await expect(clip).toHaveAttribute('aria-hidden', 'true');
       expect(await clip.evaluate((v) => v.offsetHeight)).toBe(64);
       if (canPlay) await expect.poll(() => clip.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
     }
+    // Focal's (its website's 3D animation) is as big as Polka's and has a transparent background:
+    // Safari's file comes first, and any other browser skips it and plays the .webm, see-through
+    // in its top right corner, where nothing is as it starts
+    const focal = page.locator('#work .work-card').nth(2).locator('.work-card__thumb video');
+    await expect(focal).toHaveAttribute('aria-hidden', 'true');
+    expect(await focal.locator('source').evaluateAll((all) => all.map((s) => s.getAttribute('src')))).toEqual(['/videos/focal-card.mov', '/videos/focal-card.webm']);
+    const size = (clip) => clip.evaluate((v) => [v.offsetWidth, v.offsetHeight]);
+    expect(await size(focal)).toEqual(await size(page.locator('#side-projects .work-card').first().locator('.work-card__thumb video')));
+    await expect.poll(() => focal.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
+    expect(await focal.evaluate((v) => v.currentSrc)).toMatch(/focal-card\.webm$/);
+    expect(await focal.evaluate((v) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = v.videoWidth;
+      canvas.height = v.videoHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(v, 0, 0);
+      return context.getImageData(v.videoWidth - 4, 3, 1, 1).data[3];
+    })).toBe(0);
 
     const boxes = await page.evaluate(() => {
       const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
